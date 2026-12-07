@@ -6,6 +6,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import ".." as Hardwarchy
 
@@ -19,8 +20,8 @@ RowLayout {
   // The button the keyboard cursor sits on, or -1.
   property int cursorButton: -1
 
-  property color foreground: Color.foreground
-  property color accent: Color.accent
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
   property string fontFamily: Style.font.family
 
   signal pressed(int index)

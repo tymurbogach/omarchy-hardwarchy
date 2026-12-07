@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.5
+
+- Qualify theme colors as `Commons.Color`, so Qt 6.12 does not shadow them.
+
 ## 2.3.4
 
 - Match icon and gauge height to the visible digits at every font size.

@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model/Metrics.js" as Metrics
 import "Model/Prefs.js" as Prefs
@@ -64,8 +65,8 @@ BarWidget {
   // Urgent color with a transparency guard: an unthemed urgent arrives
   // transparent, and warming toward that would fade the read-out out.
   readonly property color hot: {
-    var u = root.bar ? root.bar.urgent : Color.urgent
-    return u.a > 0 ? u : Color.urgent
+    var u = root.bar ? root.bar.urgent : Commons.Color.urgent
+    return u.a > 0 ? u : Commons.Color.urgent
   }
   // 0-100: how much a hot reading warms toward `hot`. At 0 nothing ever
   // warms; at 100 a reading at its critical threshold reaches `hot`.
@@ -490,8 +491,8 @@ BarWidget {
 
         fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
         fontSize: Style.font.body
-        foreground: root.bar ? root.bar.barForeground : Color.foreground
-        secondaryColor: Color.muted
+        foreground: root.bar ? root.bar.barForeground : Commons.Color.foreground
+        secondaryColor: Commons.Color.muted
         hotColor: root.hot
         warmth: root.colorIntensity
 

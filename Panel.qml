@@ -13,6 +13,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model/Metrics.js" as Metrics
 import "Model/Prefs.js" as Prefs
@@ -484,7 +485,7 @@ Panel {
   }
 
   readonly property color fg: root.barForeground
-  readonly property color ac: root.bar ? root.bar.barForeground : Color.accent
+  readonly property color ac: root.bar ? root.bar.barForeground : Commons.Color.accent
   readonly property string ff: root.bar ? root.bar.fontFamily : Style.font.family
 
   KeyboardPanel {
@@ -611,7 +612,7 @@ Panel {
                 width: body.width
                 height: body.height
                 radius: Style.cornerRadius
-                color: Color.menu.selectedBackground
+                color: Commons.Color.menu.selectedBackground
               }
 
               Column {
@@ -631,7 +632,7 @@ Panel {
                   hasCursor: card.cursorHere
                   cursorButton: card.cursorHere ? root.cursorButton : -1
                   previewCells: root.hostWidget ? root.hostWidget.previewCells(card.device) : []
-                  previewSecondary: Color.muted
+                  previewSecondary: Commons.Color.muted
                   previewHot: root.hostWidget ? root.hostWidget.hot : root.fg
                   previewWarmth: root.prefs ? root.prefs.colorIntensity / 100 : 1
                   iconGap: root.hostWidget ? Style.spaceReal(root.hostWidget.iconGap) : 0
